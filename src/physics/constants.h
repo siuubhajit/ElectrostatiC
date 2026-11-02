@@ -1,0 +1,8 @@
+#ifndef ELECTROSTATIC_PHYSICS_CONSTANTS_H
+#define ELECTROSTATIC_PHYSICS_CONSTANTS_H
+
+/* SI 2019 elementary charge (C) and Coulomb constant (N*m^2/C^2). */
+#define COULOMB_K 8.9875517923e9
+#define ELEMENTARY_CHARGE 1.602176634e-19
+
+#endif
