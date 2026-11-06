@@ -18,4 +18,10 @@ void charge_system_free(ChargeSystem *sys);
 /* Clears all charges while retaining allocated storage. */
 void charge_system_clear(ChargeSystem *sys);
 
+/* Appends a charge. Returns false on allocation failure. */
+bool charge_system_add(ChargeSystem *sys, PointCharge charge);
+
+/* Pops the most recently added charge into `out` (optional). Returns false if empty. */
+bool charge_system_pop(ChargeSystem *sys, PointCharge *out);
+
 #endif

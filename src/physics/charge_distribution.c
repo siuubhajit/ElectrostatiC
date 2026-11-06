@@ -19,3 +19,30 @@ void charge_system_clear(ChargeSystem *sys)
 {
     sys->count = 0;
 }
+
+bool charge_system_add(ChargeSystem *sys, PointCharge charge)
+{
+    if (sys->count == sys->capacity) {
+        size_t next_cap = sys->capacity ? sys->capacity * 2 : 16;
+        PointCharge *buf = realloc(sys->items, next_cap * sizeof *buf);
+        if (!buf) {
+            return false;
+        }
+        sys->items = buf;
+        sys->capacity = next_cap;
+    }
+    sys->items[sys->count++] = charge;
+    return true;
+}
+
+bool charge_system_pop(ChargeSystem *sys, PointCharge *out)
+{
+    if (sys->count == 0) {
+        return false;
+    }
+    sys->count--;
+    if (out) {
+        *out = sys->items[sys->count];
+    }
+    return true;
+}
