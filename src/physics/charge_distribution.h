@@ -24,4 +24,7 @@ bool charge_system_add(ChargeSystem *sys, PointCharge charge);
 /* Pops the most recently added charge into `out` (optional). Returns false if empty. */
 bool charge_system_pop(ChargeSystem *sys, PointCharge *out);
 
+/* Net electric field at `point` from all charges in `sys`. */
+Vec2 charge_system_electric_field(const ChargeSystem *sys, Vec2 point);
+
 #endif

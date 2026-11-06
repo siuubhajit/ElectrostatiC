@@ -46,3 +46,12 @@ bool charge_system_pop(ChargeSystem *sys, PointCharge *out)
     }
     return true;
 }
+
+Vec2 charge_system_electric_field(const ChargeSystem *sys, Vec2 point)
+{
+    Vec2 total = vec2(0.0, 0.0);
+    for (size_t i = 0; i < sys->count; i++) {
+        total = vec2_add(total, point_charge_field(&sys->items[i], point));
+    }
+    return total;
+}
