@@ -55,3 +55,16 @@ Vec2 charge_system_electric_field(const ChargeSystem *sys, Vec2 point)
     }
     return total;
 }
+
+Vec2 charge_system_electric_force(const ChargeSystem *sys, size_t index)
+{
+    const PointCharge *target = &sys->items[index];
+    Vec2 field = vec2(0.0, 0.0);
+    for (size_t i = 0; i < sys->count; i++) {
+        if (i == index) {
+            continue;
+        }
+        field = vec2_add(field, point_charge_field(&sys->items[i], target->position));
+    }
+    return vec2_scale(field, target->charge);
+}

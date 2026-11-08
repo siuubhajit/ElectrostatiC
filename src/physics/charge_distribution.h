@@ -27,4 +27,7 @@ bool charge_system_pop(ChargeSystem *sys, PointCharge *out);
 /* Net electric field at `point` from all charges in `sys`. */
 Vec2 charge_system_electric_field(const ChargeSystem *sys, Vec2 point);
 
+/* Net electrostatic force exerted on charge `index` by all other charges in `sys`. */
+Vec2 charge_system_electric_force(const ChargeSystem *sys, size_t index);
+
 #endif
