@@ -1,7 +1,7 @@
-#include <stdio.h>
+#include "visualization/simulation.h"
 
 int main(void)
 {
-    printf("ElectrostatiC initialized.\n");
+    simulation_main();
     return 0;
 }
